@@ -1,0 +1,28 @@
+body {
+    background-color: #0E1316;
+    font-family: Inter, sans-serif;
+    color: #E6EDF0;
+    margin: 0;
+}
+
+header, main, footer {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 32px;
+}
+
+a {
+    color: #3DDC97;
+}
+
+h1 {
+    font-size: 56px;
+}
+
+h1, h2 {
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+p {
+    color: #9FB0B7;
+}
