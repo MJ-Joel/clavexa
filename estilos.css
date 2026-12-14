@@ -5,7 +5,9 @@ body {
     margin: 0;
 }
 
-header, main, footer {
+header,
+main,
+footer {
     max-width: 1120px;
     margin: 0 auto;
     padding: 0 32px;
@@ -17,7 +19,6 @@ header, main, footer {
     font-size: 22px;
     color: #E6EDF0;
 }
-
 
 header {
     display: flex;
@@ -39,7 +40,8 @@ h1 {
     font-size: 56px;
 }
 
-h1, h2 {
+h1,
+h2 {
     font-family: 'Space Grotesk', sans-serif;
 }
 
@@ -60,7 +62,7 @@ p {
     padding: 32px;
 }
 
-@media (max-width: 700px){
+@media (max-width: 700px) {
     .tarjetas {
         grid-template-columns: 1fr;
     }
