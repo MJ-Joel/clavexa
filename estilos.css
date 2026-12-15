@@ -56,6 +56,9 @@ p {
 }
 
 .tarjeta {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
     background-color: #151C20;
     border: 1px solid #22303A;
     border-radius: 16px;
@@ -66,4 +69,51 @@ p {
     .tarjetas {
         grid-template-columns: 1fr;
     }
+}
+
+.resultado {
+    align-items: center;
+    gap: 12px;
+    background-color: #0B1013;
+    border: 1px solid #22303A;
+    border-radius: 12px;
+    padding: 16px;
+}
+
+#contrasena {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 20px;
+    color: #E6EDF0;
+    margin: 0;
+    flex: 1;
+    word-break: break-all;
+}
+
+.opciones {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+input{
+    accent-color: #3DDC97;
+}
+
+#longitud {
+    width: 100%;
+}
+
+.boton-principal {
+    background-color: #3DDC97;
+    color: #08241A;
+    border-radius: 12px;
+    height: 52px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+.boton-principal:hover {
+    background-color: #7CF0BE;
 }

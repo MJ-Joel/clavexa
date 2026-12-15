@@ -29,6 +29,19 @@
             <section id="forja" class="tarjeta">
                 <h2>Forja</h2>
                 <p>Crea una contraseña a tu medida.</p>
+                <div class="resultado">
+                    <p id="contrasena">tR7#qv!Lm2@xWp9$</p>
+                    <button>Copiar</button>
+                </div>
+                <label for="longitud">Longitud</label>
+                <input type="range" id="longitud" min="8" max="64" value="16">
+                <div class="opciones">
+                    <label><input type="checkbox" checked> Mayúsculas (A-Z)</label>
+                    <label><input type="checkbox" checked> Minúsculas (a-z)</label>
+                    <label><input type="checkbox" checked> Números (0-9)</label>
+                    <label><input type="checkbox" checked> Símbolos (#$!@)</label>
+                </div>
+                <button class="boton-principal">Forjar contraseña</button>
             </section>
 
             <section id="asalto" class="tarjeta">
