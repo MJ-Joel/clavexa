@@ -65,13 +65,8 @@ p {
     padding: 32px;
 }
 
-@media (max-width: 700px) {
-    .tarjetas {
-        grid-template-columns: 1fr;
-    }
-}
-
 .resultado {
+    display: flex;
     align-items: center;
     gap: 12px;
     background-color: #0B1013;
@@ -81,6 +76,7 @@ p {
 }
 
 #contrasena {
+    display: flex;
     font-family: 'JetBrains Mono', monospace;
     font-size: 20px;
     color: #E6EDF0;
@@ -95,7 +91,7 @@ p {
     gap: 12px;
 }
 
-input{
+input {
     accent-color: #3DDC97;
 }
 
@@ -106,6 +102,7 @@ input{
 .boton-principal {
     background-color: #3DDC97;
     color: #08241A;
+    border: none;
     border-radius: 12px;
     height: 52px;
     font-family: 'Space Grotesk', sans-serif;
@@ -116,4 +113,10 @@ input{
 
 .boton-principal:hover {
     background-color: #7CF0BE;
+}
+
+@media (max-width: 700px) {
+    .tarjetas {
+        grid-template-columns: 1fr;
+    }
 }
