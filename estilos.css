@@ -76,7 +76,6 @@ p {
 }
 
 #contrasena {
-    display: flex;
     font-family: 'JetBrains Mono', monospace;
     font-size: 20px;
     color: #E6EDF0;
