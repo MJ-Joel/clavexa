@@ -44,8 +44,8 @@ botonCopiar.addEventListener("click", function () {
             botonCopiar.textContent = "Copiar";
         }, 2000);
         setTimeout(function () {
-            navigator.clipboard.writeText("test");
-        }, 1000);
+            navigator.clipboard.writeText("");
+        }, 30000);
     });
 
 });
