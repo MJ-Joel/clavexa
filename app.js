@@ -30,3 +30,14 @@ const botonForjar = document.getElementById("boton-forjar");
 botonForjar.addEventListener("click", function () {
     contrasena.textContent = generarContrasena(Number(longitud.value));
 });
+
+const copiar = document.getElementById("copiar");
+
+copiar.addEventListener("click" , function() {
+    navigator.clipboard.writeText(contrasena.textContent).then(function(){
+        copiar.textContent = "¡Copiada!";
+        setTimeout(function(){
+            copiar.textContent = "Copiar";
+        }, 2000);
+    });
+});
