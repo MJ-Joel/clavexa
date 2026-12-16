@@ -1,13 +1,11 @@
 const longitud = document.getElementById("longitud");
 const valorLongitud = document.getElementById("valor-longitud");
-
-longitud.addEventListener("input", function () {
-    valorLongitud.textContent = longitud.value;
-});
-
 const caracteres = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789#$!@%&*?";
+const contrasena = document.getElementById("contrasena");
+const botonForjar = document.getElementById("boton-forjar");
+const botonCopiar = document.getElementById("boton-copiar");
 
-function forjar(){
+function forjar() {
     contrasena.textContent = generarContrasena(Number(longitud.value));
 }
 
@@ -28,14 +26,11 @@ function generarContrasena(largo) {
     return resultado;
 }
 
-const contrasena = document.getElementById("contrasena");
-const botonForjar = document.getElementById("boton-forjar");
-
-botonForjar.addEventListener("click", function () {
-    forjar();
+longitud.addEventListener("input", function () {
+    valorLongitud.textContent = longitud.value;
 });
 
-const botonCopiar = document.getElementById("boton-copiar");
+botonForjar.addEventListener("click", forjar);
 
 botonCopiar.addEventListener("click", function () {
     navigator.clipboard.writeText(contrasena.textContent).then(function () {
