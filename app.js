@@ -7,6 +7,10 @@ longitud.addEventListener("input", function () {
 
 const caracteres = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789#$!@%&*?";
 
+function forjar(){
+    contrasena.textContent = generarContrasena(Number(longitud.value));
+}
+
 function numeroSeguro(maximo) {
     const caja = new Uint32Array(1);
     crypto.getRandomValues(caja);
@@ -28,16 +32,22 @@ const contrasena = document.getElementById("contrasena");
 const botonForjar = document.getElementById("boton-forjar");
 
 botonForjar.addEventListener("click", function () {
-    contrasena.textContent = generarContrasena(Number(longitud.value));
+    forjar();
 });
 
-const botonCopiar = document.getElementById("copiar");
+const botonCopiar = document.getElementById("boton-copiar");
 
-copiar.addEventListener("click" , function() {
-    navigator.clipboard.writeText(contrasena.textContent).then(function(){
+botonCopiar.addEventListener("click", function () {
+    navigator.clipboard.writeText(contrasena.textContent).then(function () {
         botonCopiar.textContent = "¡Copiada!";
-        setTimeout(function(){
+        setTimeout(function () {
             botonCopiar.textContent = "Copiar";
         }, 2000);
+        setTimeout(function () {
+            navigator.clipboard.writeText("test");
+        }, 1000);
     });
+
 });
+
+forjar();
