@@ -42,12 +42,13 @@ longitud.addEventListener("input", function () {
 botonForjar.addEventListener("click", forjar);
 
 botonCopiar.addEventListener("click", function () {
+    console.log(window.isSecureContext);
     navigator.clipboard.writeText(contrasena.textContent).then(function () {
         botonCopiar.textContent = "¡Copiada!";
         setTimeout(function () {
             botonCopiar.textContent = "Copiar";
         }, 2000);
-        setTimeout(vaciarPortapapeles, 30000);
+        setTimeout(vaciarPortapapeles, 5000);
     });
 
 });
