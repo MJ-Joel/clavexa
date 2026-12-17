@@ -4,7 +4,9 @@ const caracteres = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz01234567
 const contrasena = document.getElementById("contrasena");
 const botonForjar = document.getElementById("boton-forjar");
 const botonCopiar = document.getElementById("boton-copiar");
-let borradoPendiente = false; 
+let borradoPendiente = false;
+let temporizadorBorrado = null;
+let temporizadorTexto = null;
 
 function forjar() {
     contrasena.textContent = generarContrasena(Number(longitud.value));
@@ -27,10 +29,10 @@ function generarContrasena(largo) {
     return resultado;
 }
 
-function vaciarPortapapeles(){
-    navigator.clipboard.writeText("").then(function (){
+function vaciarPortapapeles() {
+    navigator.clipboard.writeText("").then(function () {
         borradoPendiente = false;
-    }).catch(function(){
+    }).catch(function () {
         borradoPendiente = true;
     });
 }
@@ -44,16 +46,18 @@ botonForjar.addEventListener("click", forjar);
 botonCopiar.addEventListener("click", function () {
     navigator.clipboard.writeText(contrasena.textContent).then(function () {
         botonCopiar.textContent = "¡Copiada!";
-        setTimeout(function () {
+        clearTimeout(temporizadorTexto);
+        temporizadorTexto = setTimeout(function () {
             botonCopiar.textContent = "Copiar";
         }, 2000);
-        setTimeout(vaciarPortapapeles, 30000);
+        clearTimeout(temporizadorBorrado);
+        temporizadorBorrado = setTimeout(vaciarPortapapeles, 30000);
     });
 
 });
 
-window.addEventListener("focus", function(){
-    if(borradoPendiente){
+window.addEventListener("focus", function () {
+    if (borradoPendiente) {
         vaciarPortapapeles();
     }
 });
