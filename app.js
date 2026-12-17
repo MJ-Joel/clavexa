@@ -30,9 +30,8 @@ function generarContrasena(largo) {
 function vaciarPortapapeles(){
     navigator.clipboard.writeText("").then(function (){
         borradoPendiente = false;
-    }).catch(function(error){
+    }).catch(function(){
         borradoPendiente = true;
-        console.log("No se pudo vaciar:", error);
     });
 }
 
@@ -43,13 +42,12 @@ longitud.addEventListener("input", function () {
 botonForjar.addEventListener("click", forjar);
 
 botonCopiar.addEventListener("click", function () {
-    console.log(window.isSecureContext);
     navigator.clipboard.writeText(contrasena.textContent).then(function () {
         botonCopiar.textContent = "¡Copiada!";
         setTimeout(function () {
             botonCopiar.textContent = "Copiar";
         }, 2000);
-        setTimeout(vaciarPortapapeles, 5000);
+        setTimeout(vaciarPortapapeles, 30000);
     });
 
 });
