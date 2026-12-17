@@ -47,7 +47,7 @@ botonCopiar.addEventListener("click", function () {
         setTimeout(function () {
             botonCopiar.textContent = "Copiar";
         }, 2000);
-        setTimeout(vaciarPortapapeles, 30000);
+        setTimeout(vaciarPortapapeles, 5000);
     });
 
 });
