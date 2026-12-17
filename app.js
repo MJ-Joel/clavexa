@@ -4,6 +4,7 @@ const caracteres = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz01234567
 const contrasena = document.getElementById("contrasena");
 const botonForjar = document.getElementById("boton-forjar");
 const botonCopiar = document.getElementById("boton-copiar");
+let borradoPendiente = false; 
 
 function forjar() {
     contrasena.textContent = generarContrasena(Number(longitud.value));
@@ -26,6 +27,14 @@ function generarContrasena(largo) {
     return resultado;
 }
 
+function vaciarPortapapeles(){
+    navigator.clipboard.writeText("").then(function (){
+        borradoPendiente = false;
+    }).catch(function(){
+        borradoPendiente = true;
+    });
+}
+
 longitud.addEventListener("input", function () {
     valorLongitud.textContent = longitud.value;
 });
@@ -38,11 +47,15 @@ botonCopiar.addEventListener("click", function () {
         setTimeout(function () {
             botonCopiar.textContent = "Copiar";
         }, 2000);
-        setTimeout(function () {
-            navigator.clipboard.writeText("");
-        }, 30000);
+        setTimeout(vaciarPortapapeles, 30000);
     });
 
+});
+
+window.addEventListener("focus", function(){
+    if(borradoPendiente){
+        vaciarPortapapeles();
+    }
 });
 
 forjar();
