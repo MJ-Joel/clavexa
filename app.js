@@ -30,8 +30,9 @@ function generarContrasena(largo) {
 function vaciarPortapapeles(){
     navigator.clipboard.writeText("").then(function (){
         borradoPendiente = false;
-    }).catch(function(){
+    }).catch(function(error){
         borradoPendiente = true;
+        console.log("No se pudo vaciar:", error);
     });
 }
 
