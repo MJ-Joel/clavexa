@@ -49,6 +49,11 @@ p {
     color: #9FB0B7;
 }
 
+button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
 .tarjetas {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -113,6 +118,8 @@ input {
 .boton-principal:hover {
     background-color: #7CF0BE;
 }
+
+
 
 @media (max-width: 700px) {
     .tarjetas {

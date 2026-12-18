@@ -36,9 +36,11 @@ function forjar() {
     const alfabeto = montarAlfabeto();
     if (alfabeto === "") {
         contrasena.textContent = "Marca al menos un tipo de carácter.";
+        botonCopiar.disabled = true;
         return;
     }
     contrasena.textContent = generarContrasena(Number(longitud.value), alfabeto);
+    botonCopiar.disabled = false;
 }
 
 function numeroSeguro(maximo) {
