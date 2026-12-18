@@ -1,15 +1,44 @@
 const longitud = document.getElementById("longitud");
 const valorLongitud = document.getElementById("valor-longitud");
-const caracteres = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789#$!@%&*?";
+const mayusculas = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const minusculas = "abcdefghijklmnopqrstuvwxyz";
+const numeros = "0123456789";
+const simbolos = "#$!@%&*?";
 const contrasena = document.getElementById("contrasena");
 const botonForjar = document.getElementById("boton-forjar");
 const botonCopiar = document.getElementById("boton-copiar");
+const casillaMayusculas = document.getElementById("casilla-mayusculas");
+const casillaMinusculas = document.getElementById("casilla-minusculas");
+const casillaNumeros = document.getElementById("casilla-numeros");
+const casillaSimbolos = document.getElementById("casilla-simbolos");
 let borradoPendiente = false;
 let temporizadorBorrado = null;
 let temporizadorTexto = null;
 
+function montarAlfabeto() {
+    let alfabeto = "";
+    if (casillaMayusculas.checked) {
+        alfabeto += mayusculas;
+    }
+    if (casillaMinusculas.checked) {
+        alfabeto += minusculas;
+    }
+    if (casillaNumeros.checked) {
+        alfabeto += numeros;
+    }
+    if (casillaSimbolos.checked) {
+        alfabeto += simbolos;
+    }
+    return alfabeto;
+}
+
 function forjar() {
-    contrasena.textContent = generarContrasena(Number(longitud.value));
+    const alfabeto = montarAlfabeto();
+    if (alfabeto === "") {
+        contrasena.textContent = "Marca al menos un tipo de carácter.";
+        return;
+    }
+    contrasena.textContent = generarContrasena(Number(longitud.value), alfabeto);
 }
 
 function numeroSeguro(maximo) {
@@ -18,12 +47,12 @@ function numeroSeguro(maximo) {
     return caja[0] % maximo;
 }
 
-function generarContrasena(largo) {
+function generarContrasena(largo, alfabeto) {
     let resultado = "";
 
     for (let i = 0; i < largo; i++) {
-        const posicion = numeroSeguro(caracteres.length);
-        resultado = resultado + caracteres[posicion];
+        const posicion = numeroSeguro(alfabeto.length);
+        resultado = resultado + alfabeto[posicion];
     }
 
     return resultado;
